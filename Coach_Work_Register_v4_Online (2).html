@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Coach Work Register v4 Online</title>
+    <style>
+      :root {
+        --bg: #f4f6f8;
+        --cd: #fff;
+        --tx: #1b1f24;
+        --mu: #66707a;
+        --ac: #0f6e56;
+        --on: #fff;
+        --bd: #d8dde3;
+        --wa: #b3261e;
+        --am: #8a5a00;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #13171a;
+          --cd: #1e2327;
+          --tx: #e8ecef;
+          --mu: #9aa5ad;
+          --ac: #3dcca0;
+          --on: #06231a;
+          --bd: #343a40;
+          --wa: #ff8a80;
+          --am: #ffc766;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #13171a;
+        --cd: #1e2327;
+        --tx: #e8ecef;
+        --mu: #9aa5ad;
+        --ac: #3dcca0;
+        --on: #06231a;
+        --bd: #343a40;
+        --wa: #ff8a80;
+        --am: #ffc766;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--tx);
+        font:
+          15px/1.45 system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+      }
+      #app {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 12px;
+      }
+      .card {
+        background: var(--cd);
+        border: 1px solid var(--bd);
+        border-radius: 12px;
+        padding: 14px;
+        margin: 10px 0;
+      }
+      .card.off {
+        border-left: 5px solid var(--am);
+      }
+      .card.on {
+        border-left: 5px solid var(--ac);
+      }
+      h2,
+      h3 {
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: var(--mu);
+        margin: 8px 0 2px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        border: 1px solid var(--bd);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--tx);
+        font: inherit;
+      }
+      button {
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--ac);
+        color: var(--on);
+        font: inherit;
+        font-weight: 600;
+        margin: 8px 6px 0 0;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--ac);
+        outline-offset: 2px;
+      }
+      button.g {
+        background: transparent;
+        color: var(--tx);
+        border: 1px solid var(--bd);
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .seg {
+        display: inline-flex;
+        border: 1px solid var(--bd);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .seg button {
+        margin: 0;
+        border-radius: 0;
+        padding: 7px 12px;
+      }
+      .nav {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        margin: 8px 0;
+      }
+      .nav button {
+        margin: 0;
+        flex: none;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border: 1px solid var(--bd);
+        border-radius: 20px;
+        padding: 5px 10px;
+        margin: 0;
+        color: var(--tx);
+        font-size: 13px;
+      }
+      .chip input {
+        width: auto;
+        margin: 0;
+      }
+      .row {
+        border-top: 1px solid var(--bd);
+        padding: 8px 0;
+        font-size: 14px;
+      }
+      .mu {
+        color: var(--mu);
+        font-size: 13px;
+      }
+      .wa {
+        color: var(--wa);
+      }
+      .dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--ac);
+        margin-right: 4px;
+      }
+      .dot.off {
+        background: var(--wa);
+      }
+      .sc {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+      }
+      td,
+      th {
+        padding: 5px 8px;
+        border-bottom: 1px solid var(--bd);
+        text-align: left;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 8px;
+      }
+      .stat {
+        border: 1px solid var(--bd);
+        border-radius: 10px;
+        padding: 10px;
+        background: var(--cd);
+      }
+      .stat b {
+        display: block;
+        font-size: 24px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 0 12px;
+      }
+      .ban {
+        background: var(--ac);
+        color: var(--on);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin: 10px 0;
+        font-weight: 600;
+      }
+      footer {
+        text-align: center;
+        margin: 18px 0 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <footer class="mu">Prepared by Dr Tinashe Chamunorwa</footer>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        e = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const o = (a, s) => a.map((x) => `<option${x == s ? " selected" : ""}>${e(x)}</option>`).join("");
+      /* Paste your Apps Script web app address between the quotes so every phone starts connected. */
+      const SERVER_URL = "https://script.google.com/macros/s/AKfycbw_Fa21PP8pJS2F9_ZxOWZnI4CASq2jlms7uCoEYfHXa9OizRvUlq-NG3Sqf1bdGQ2z/exec";
+      const K = "wr1",
+        lt = (d = new Date()) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+      const fd = (t) => new Date(t).toLocaleString([], { dateStyle: "short", timeStyle: "short" });
+      const hrs = (l) => (l.out ? Math.max(0, (new Date(l.out) - new Date(l.in)) / 36e5) : 0);
+      /* SHA-256 (sync) so PINs are never stored as plain text */
+      function sha256(m){const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+        const b=Array.from(unescape(encodeURIComponent(m)),(ch)=>ch.charCodeAt(0)),l=b.length*8;b.push(0x80);while(b.length%64!=56)b.push(0);for(let i=7;i>=0;i--)b.push(Math.floor(l/2**(8*i))&255);
+        let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];const r=(x,n)=>(x>>>n)|(x<<(32-n));
+        for(let o=0;o<b.length;o+=64){const w=[];for(let i=0;i<16;i++)w[i]=(b[o+4*i]<<24)|(b[o+4*i+1]<<16)|(b[o+4*i+2]<<8)|b[o+4*i+3];for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+          let [a,bb,c,d,ee,f,g,h]=H;for(let i=0;i<64;i++){const t1=(h+(r(ee,6)^r(ee,11)^r(ee,25))+((ee&f)^(~ee&g))+K[i]+w[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&c)^(bb&c)))|0;h=g;g=f;f=ee;ee=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+          H=H.map((x,i)=>(x+[a,bb,c,d,ee,f,g,h][i])|0)}return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("")}
+      /* check: sha256("abc") starts ba7816bf */
+      const salt=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+      const setPin=(p,pin)=>{p.salt=salt();p.ph=sha256(p.salt+"|"+pin);delete p.pin;};
+      const pinOk=(p,pin)=>p.ph?sha256(p.salt+"|"+pin)===p.ph:(p.pin?p.pin===pin:false);
+      const hasPin=(p)=>!!(p.ph||p.pin);
+      const ppl = [
+        "Dr Tinashe Chamunorwa",
+        "Coach Tiyanane",
+        "Coach Schingy",
+        "Coach Courage",
+        "Coach Manu",
+        "Coach Ronnie",
+        "Coach Tendai",
+        "Coach Violet",
+      ];
+      /* ---- Extension points: add a collection name to COLL to make it save + sync; add an object to MODS to add a tab ---- */
+      const COLL = ["logs", "pays", "eq", "sched", "tt"];
+      const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        td = () => lt().slice(0, 10),
+        di = () => (new Date().getDay() + 6) % 7;
+      const def = {
+        people: ppl.map((n, i) => ({ n, pin: "", admin: i == 0 })),
+        schools: ["Stone River", "Washington Hills", "Divine Star", "Oceanwaves", "Sageway", "Mirellite", "Eastwise"],
+        tasks: [
+          "Human robot",
+          "WeDo",
+          "Lego",
+          "Mbot directions",
+          "Mbot coding",
+          "Arduino",
+          "Green Kit",
+          "Tablet Quiz",
+          "Tablet logic tasks",
+          "Theory",
+        ],
+        classes: ["ECD A", "ECD B", ...[1, 2, 3, 4, 5, 6, 7].map((n) => "Grade " + n), ...[1, 2, 3, 4].map((n) => "Form " + n)],
+        logs: [],
+        pays: [],
+        eq: [],
+        sched: [],
+        tt: [],
+        ext: {},
+        rates: { lead: 0, asst: 0, cur: "USD" },
+        mode: "offline",
+        cfg: { url: SERVER_URL, key: "", sheet: "" },
+        last: "",
+        share: { on: false, from: "", to: "", note: "", inc: { hrs: 1, open: 1, eq: 1, tt: 1 }, snap: null, sy: 1, upd: 0 },
+      };
+      let S,
+        me = null,
+        tab = "dash",
+        ok = true,
+        msg = "";
+      try {
+        S = JSON.parse(localStorage.getItem(K));
+      } catch (x) {}
+      S = S || JSON.parse(JSON.stringify(def));
+      for (const k in def) if (S[k] === undefined) S[k] = JSON.parse(JSON.stringify(def[k]));
+      if (!S.cfg.url && SERVER_URL) S.cfg.url = SERVER_URL;
+      /* older copies kept PINs as plain text: turn them into salted hashes now */
+      S.people.forEach((p) => { if (p.pin) setPin(p, p.pin); });
+      if (!S.dev && S.people.some(hasPin)) S.dev = S.people.some((p) => p.admin && hasPin(p)) ? "admin" : "coach";
+      const uid = () => Date.now() * 10 + Math.floor(Math.random() * 10);
+      COLL.forEach((c) =>
+        S[c].forEach((r) => {
+          r.id = r.id || uid();
+          r.upd = r.upd || Date.now();
+        }),
+      );
+      function save() {
+        try {
+          localStorage.setItem(K, JSON.stringify(S));
+        } catch (x) {
+          ok = false;
+        }
+      }
+      const touch = (r) => {
+        r.upd = Date.now();
+        r.sy = 0;
+        return r;
+      };
+      const live = (c) => S[c].filter((r) => !r.del);
+      const pending = () => COLL.reduce((n, c) => n + S[c].filter((r) => !r.sy).length, 0) + (S.share.sy === 0 ? 1 : 0) + (S.lsy ? 1 : 0);
+      const chk = (n) => [...document.querySelectorAll(`input[name=${n}]:checked`)].map((x) => x.value);
+      const chips = (n, a) =>
+        `<div class="chips">${a.map((x) => `<label class="chip"><input type="checkbox" name="${n}" value="${e(x)}">${e(x)}</label>`).join("")}</div>`;
+      const v = (id) => $("#" + id).value.trim();
+      const names = () => S.people.map((p) => p.n);
+      const mine = (a) => (me.admin ? a : a.filter((x) => x.who == me.n));
+      const shareOn = () => S.share.on && S.share.from <= lt() && lt() <= S.share.to;
+      const dopts = (s) => DAYS.map((d, i) => `<option value="${i}"${i == s ? " selected" : ""}>${d}</option>`).join("");
+
+      /* ---- modules (tabs) ---- */
+      const MODS = [
+        { id: "dash", label: "Dashboard", fn: dash },
+        { id: "reg", label: "Register", fn: reg },
+        { id: "sch", label: "My schedule", fn: sch },
+        { id: "tt", label: "Robotics timetable", fn: ttb },
+        { id: "pay", label: "Payments", fn: pay },
+        { id: "eq", label: "Equipment", fn: eq },
+        { id: "shr", label: "Shared dashboard", fn: shr, show: () => !me.admin && shareOn() },
+        { id: "adm", label: "Admin & reports", fn: adm },
+        { id: "syn", label: "Sync", fn: syn },
+      ];
+
+      /* ---- first run on a phone: say whose phone it is ---- */
+      function setup() {
+        const ad = S.people.filter((p) => p.admin).map((p) => p.n);
+        $("#app").innerHTML =
+          `<div class="card"><h2>Coach Work Register</h2><p>Welcome. First, tell the register whose phone this is. You only do this once.</p>
+<div class="card"><h3>This is the admin's phone</h3><label>Admin</label><select id="sa">${o(ad)}</select><label>Choose the admin PIN (4 or more digits)</label><input id="sp1" type="password" inputmode="numeric"><label>Type it again</label><input id="sp2" type="password" inputmode="numeric"><button onclick="setupAdmin()">Set up as admin phone</button></div>
+<div class="card"><h3>This is a coach's phone</h3><label>Your name</label><select id="sc1">${o(names().filter((n) => !ad.includes(n)))}</select><label>Choose your PIN (4 or more digits)</label><input id="sq1" type="password" inputmode="numeric"><label>Type it again</label><input id="sq2" type="password" inputmode="numeric"><button onclick="setupCoach()">Set up as my phone</button><p class="mu">The admin can log in on this phone after the first "Get latest" in Online mode, which brings the admin's PIN safely.</p></div><p class="mu wa" id="lm"></p></div>`;
+      }
+      function newPin(a, b) {
+        const p1 = $("#" + a).value, p2 = $("#" + b).value;
+        if (!/^\d{4,}$/.test(p1)) { $("#lm").textContent = "The PIN must be 4 or more digits."; return null; }
+        if (p1 !== p2) { $("#lm").textContent = "The two PINs are different. Please type them again."; return null; }
+        return p1;
+      }
+      function setupAdmin() {
+        const pin = newPin("sp1", "sp2"); if (!pin) return;
+        const p = S.people.find((x) => x.n == v("sa")); setPin(p, pin); S.dev = "admin"; S.lsy = 1; save(); me = p; tab = "dash"; draw();
+      }
+      function setupCoach() {
+        const pin = newPin("sq1", "sq2"); if (!pin) return;
+        const p = S.people.find((x) => x.n == v("sc1")); setPin(p, pin); S.dev = "coach"; S.owner = p.n; save(); me = p; tab = "dash"; draw();
+      }
+      let tries = 0, lockUntil = 0;
+      function login() {
+        if (!S.dev) return setup();
+        const who = S.dev == "coach" ? names().filter((n) => n == S.owner || S.people.find((p) => p.n == n && p.admin && hasPin(p))) : names();
+        $("#app").innerHTML =
+          `<div class="card"><h2>Coach Work Register</h2><label>Name</label><select id="ln">${o(who, S.owner)}</select><label>PIN</label><input id="lp" type="password" autocomplete="current-password" inputmode="numeric" onkeydown="if(event.key=='Enter')go()"><button onclick="go()">Log in</button><p class="mu wa" id="lm"></p><p class="mu">Forgot your PIN? Ask the admin to give you a starting PIN.</p></div>`;
+      }
+      function go() {
+        if (Date.now() < lockUntil) return ($("#lm").textContent = "Too many wrong PINs. Wait 30 seconds.");
+        const p = S.people.find((x) => x.n == v("ln")),
+          pin = $("#lp").value;
+        if (!p) return;
+        if (!hasPin(p)) return ($("#lm").textContent = p.admin ? "The admin PIN is not on this phone yet. Press Get latest in Online mode first." : "You have no PIN on this phone yet. Ask the admin to set a starting PIN for you.");
+        if (!pinOk(p, pin)) {
+          if (++tries >= 5) { tries = 0; lockUntil = Date.now() + 30000; }
+          return ($("#lm").textContent = "Wrong PIN.");
+        }
+        tries = 0;
+        me = p;
+        tab = "dash";
+        if (p.tmp) return changePin();
+        draw();
+        setTimeout(auto, 800);
+      }
+      function changePin() {
+        $("#app").innerHTML = `<div class="card"><h2>Choose your own PIN</h2><p class="mu">You logged in with a starting PIN from the admin. Choose your own PIN now.</p><label>New PIN (4 or more digits)</label><input id="np1" type="password" inputmode="numeric"><label>Type it again</label><input id="np2" type="password" inputmode="numeric"><button onclick="savePin()">Save my PIN</button><p class="mu wa" id="lm"></p></div>`;
+      }
+      function savePin() {
+        const pin = newPin("np1", "np2"); if (!pin) return;
+        setPin(me, pin); delete me.tmp; if (me.admin) S.lsy = 1; save(); draw();
+      }
+
+      function setMode(m) {
+        S.mode = m;
+        msg = "";
+        save();
+        draw();
+      }
+      function bar() {
+        const n = pending(),
+          on = S.mode == "online";
+        if (!on)
+          return `<div class="card off"><b>Offline mode</b> · ${n} ${n == 1 ? "entry" : "entries"} saved on this device, waiting to upload.<div class="mu">Keep working without internet. When you are connected, switch to Online mode and press Submit.</div></div>`;
+        return `<div class="card on"><b>Online mode</b> · ${n} ${n == 1 ? "entry" : "entries"} ready to upload${navigator.onLine ? "" : ' <span class="wa">· No internet connection yet</span>'}
+<div><button onclick="submit()"${n ? "" : " disabled"}>Submit ${n} to server</button><button class="g" onclick="pull()">Get latest timetable &amp; updates</button></div>
+<div class="mu">${S.last ? "Last sync " + fd(S.last) : "Not synced yet"}</div><div class="${/fail|miss|No /.test(msg) ? "wa" : "mu"}">${e(msg)}</div></div>`;
+      }
+
+      function draw() {
+        if (!me) return login();
+        const T = MODS.filter((m) => !m.show || m.show());
+        if (!T.find((m) => m.id == tab)) tab = "dash";
+        $("#app").innerHTML = `<div class="top"><div><b>${e(me.n)}</b> <span class="mu">${me.admin ? "Admin" : "Coach"}</span></div>
+<div class="seg" role="group" aria-label="Mode"><button class="${S.mode == "offline" ? "" : "g"}" onclick="setMode('offline')">Offline</button><button class="${S.mode == "online" ? "" : "g"}" onclick="setMode('online')">Online</button></div></div>
+${bar()}${ok ? "" : '<p class="wa">Storage is blocked: data will be lost on close. Use Backup.</p>'}
+${!me.admin && shareOn() && tab != "shr" ? `<div class="ban" onclick="tab='shr';draw()" style="cursor:pointer">Admin is sharing the dashboard now${S.share.note ? ": " + e(S.share.note) : ""}. Tap to open.</div>` : ""}
+<div class="nav">${T.map((t) => `<button class="${t.id == tab ? "" : "g"}" onclick="tab='${t.id}';draw()">${t.label}</button>`).join("")}<button class="g" onclick="me=null;draw()">Log out</button></div>
+<div id="vw"></div>`;
+        MODS.find((m) => m.id == tab).fn();
+      }
+
+      /* ---- dashboards ---- */
+      const agg = (k) => {
+        const mo = lt().slice(0, 7),
+          r = {};
+        S.logs.filter((l) => l.in.slice(0, 7) == mo).forEach((l) => (r[l[k]] = (r[l[k]] || 0) + hrs(l)));
+        return r;
+      };
+      const tbl = (r, u) =>
+        Object.keys(r).length
+          ? `<table>${Object.keys(r)
+              .map((a) => `<tr><td>${e(a)}</td><td>${r[a].toFixed(1)}${u}</td></tr>`)
+              .join("")}</table>`
+          : '<p class="mu">None yet</p>';
+      const lessons = (w) =>
+        live("tt")
+          .filter((x) => x.day == di() && (!w || x.who == w))
+          .sort((a, b) => a.s.localeCompare(b.s));
+      const lrow = (x, sh) =>
+        `<div class="row"><b>${x.s}–${x.e}</b> ${e(x.school)} · ${e(x.cls)}<br><span class="mu">${e(x.task)}${sh ? "" : " · " + e(x.who)}</span></div>`;
+      const stat = (n, l) => `<div class="stat"><b>${n}</b><span class="mu">${l}</span></div>`;
+      function dash() {
+        me.admin ? aDash() : cDash();
+      }
+      function cDash() {
+        const op = S.logs.find((l) => l.who == me.n && !l.out),
+          L = lessons(me.n),
+          up = live("sched")
+            .filter((x) => x.who == me.n && x.date >= td())
+            .sort((a, b) => (a.date + a.s).localeCompare(b.date + b.s))
+            .slice(0, 5),
+          held = live("eq").filter((x) => x.holder == me.n);
+        $("#vw").innerHTML =
+          `<div class="stats">${stat((agg("who")[me.n] || 0).toFixed(1), "hours this month")}${stat(L.length, "lessons today")}${stat(held.length, "items held")}${stat(op ? "Yes" : "No", "clocked in")}</div>
+<div class="two"><div class="card"><h3>My lessons today (${DAYS[di()]})</h3>${L.map((x) => lrow(x, 1)).join("") || '<p class="mu">Nothing on the timetable today.</p>'}</div>
+<div class="card"><h3>My next scheduled days</h3>${up.map((x) => `<div class="row"><b>${x.date}</b> ${x.s}–${x.e}<br><span class="mu">${e(x.school)}${x.nt ? " · " + e(x.nt) : ""}</span></div>`).join("") || '<p class="mu">Nothing scheduled.</p>'}</div></div>
+<div class="card"><h3>Equipment with me</h3>${held.map((x) => `<div class="row">${e(x.name)} ${e(x.tag)}</div>`).join("") || '<p class="mu">Nothing held.</p>'}</div>`;
+      }
+      function aDash() {
+        const L = lessons(),
+          op = S.logs.filter((l) => !l.out),
+          out = live("eq").filter((x) => x.holder),
+          tot = Object.values(agg("who")).reduce((a, b) => a + b, 0),
+          sh = S.share,
+          i = sh.inc;
+        $("#vw").innerHTML =
+          `<div class="stats">${stat(tot.toFixed(1), "hours this month")}${stat(L.length, "lessons today")}${stat(op.length, "open sessions")}${stat(out.length, "items out")}${stat(pending(), "waiting to upload")}</div>
+<div class="two"><div class="card"><h3>Hours per coach (month)</h3>${tbl(agg("who"), " h")}</div><div class="card"><h3>Hours per school (month)</h3>${tbl(agg("school"), " h")}</div>
+<div class="card"><h3>Today's lessons</h3>${L.map((x) => lrow(x)).join("") || '<p class="mu">None on the timetable.</p>'}</div>
+<div class="card"><h3>Open sessions &amp; equipment out</h3><p class="mu">${op.map((l) => e(l.who) + " @ " + e(l.school)).join("; ") || "No open sessions"}<br>${out.map((x) => e(x.name) + " → " + e(x.holder)).join("; ") || "No equipment out"}</p></div></div>
+${S.cfg.sheet ? `<div class="card"><b>Full dashboard, payroll and charts</b> are in the Google Sheet. <a href="${e(S.cfg.sheet)}" target="_blank" rel="noopener">Open the Google Sheet</a></div>` : ""}
+<div class="card"><h3>Share this dashboard</h3><p class="mu">${shareOn() ? "<b>Sharing now</b> until " + fd(sh.to) : sh.on ? "Scheduled " + fd(sh.from) + " to " + fd(sh.to) : "Not shared"}. Coaches see a read-only snapshot, never payments. They receive it when they press "Get latest" in Online mode.</p>
+<label>What to show</label><div class="chips">${[
+            ["hrs", "Hours"],
+            ["open", "Open sessions"],
+            ["eq", "Equipment out"],
+            ["tt", "Today's lessons"],
+          ]
+            .map((a) => `<label class="chip"><input type="checkbox" id="i_${a[0]}"${i[a[0]] ? " checked" : ""}>${a[1]}</label>`)
+            .join("")}</div>
+<label>Reason (e.g. Staff meeting)</label><input id="sn" value="${e(sh.note)}"><div class="two"><div><label>From</label><input id="sf" type="datetime-local" value="${sh.from || lt()}"></div><div><label>Until</label><input id="st2" type="datetime-local" value="${sh.to}"></div></div>
+<button onclick="saveShare('win')">Share in this window</button><button class="g" onclick="saveShare('hour')">Share for 1 hour now</button><button class="g" onclick="saveShare('stop')">Stop sharing</button><button class="g" onclick="saveShare('win',1)">Refresh snapshot</button>
+${sh.snap ? '<h3 style="margin-top:14px">Preview of what coaches see</h3>' + snapHtml(sh.snap) : ""}</div>`;
+      }
+      function snap() {
+        const i = S.share.inc,
+          r = { at: lt() };
+        if (i.hrs) {
+          r.p = agg("who");
+          r.s = agg("school");
+        }
+        if (i.open) r.open = S.logs.filter((l) => !l.out).map((l) => l.who + " @ " + l.school);
+        if (i.eq)
+          r.eq = live("eq")
+            .filter((x) => x.holder)
+            .map((x) => x.name + " → " + x.holder);
+        if (i.tt) r.tt = lessons().map((x) => [x.s, x.e, x.school, x.cls, x.task, x.who]);
+        return r;
+      }
+      function snapHtml(r) {
+        return `<p class="mu">Snapshot taken ${fd(r.at)}</p>${r.p ? "<h3>Hours per coach</h3>" + tbl(r.p, " h") + "<h3>Hours per school</h3>" + tbl(r.s, " h") : ""}${r.tt ? "<h3>Today's lessons</h3>" + (r.tt.map((x) => `<div class="row"><b>${x[0]}–${x[1]}</b> ${e(x[2])} · ${e(x[3])}<br><span class="mu">${e(x[4])} · ${e(x[5])}</span></div>`).join("") || '<p class="mu">None</p>') : ""}${r.open ? "<h3>Open sessions</h3><p>" + (r.open.map(e).join("; ") || "None") + "</p>" : ""}${r.eq ? "<h3>Equipment out</h3><p>" + (r.eq.map(e).join("; ") || "None") + "</p>" : ""}`;
+      }
+      function saveShare(m, keep) {
+        const sh = S.share;
+        sh.inc = {
+          hrs: $("#i_hrs").checked ? 1 : 0,
+          open: $("#i_open").checked ? 1 : 0,
+          eq: $("#i_eq").checked ? 1 : 0,
+          tt: $("#i_tt").checked ? 1 : 0,
+        };
+        sh.note = v("sn");
+        if (m == "hour") {
+          sh.from = lt();
+          sh.to = lt(new Date(Date.now() + 36e5));
+          sh.on = true;
+        } else if (m == "stop") sh.on = false;
+        else if (!keep) {
+          if (!v("sf") || !v("st2") || v("st2") <= v("sf")) return alert("Set a start and a later end time.");
+          sh.from = v("sf");
+          sh.to = v("st2");
+          sh.on = true;
+        }
+        sh.snap = snap();
+        sh.upd = Date.now();
+        sh.sy = 0;
+        save();
+        draw();
+      }
+      function shr() {
+        const sh = S.share;
+        $("#vw").innerHTML =
+          `<div class="card"><h3>Admin dashboard${sh.note ? ": " + e(sh.note) : ""}</h3><p class="mu">Shared until ${fd(sh.to)}. Read-only.</p>${sh.snap ? snapHtml(sh.snap) : '<p class="mu">No data yet. Press "Get latest" in Online mode.</p>'}</div>`;
+      }
+
+      /* ---- register ---- */
+      function reg() {
+        const op = S.logs.find((l) => l.who == me.n && !l.out);
+        let h = "";
+        if (op)
+          h += `<div class="card"><h3>Clocked in</h3><p>${e(op.school)} · ${e(op.cls.join(", "))}<br><span class="mu">Since ${fd(op.in)}</span></p><label>Finish time</label><input id="fn" type="datetime-local" value="${lt()}">${lcForm(op.lc || {})}<button onclick="clockOut()">Clock out</button></div>`;
+        else
+          h += `<div class="card"><h3>New session</h3><label>My role in this session</label><select id="rl"><option value="lead">Lead instructor</option><option value="asst">Assistant</option></select><label>School</label><select id="sc" onchange="$('#sco').style.display=this.value=='__o'?'block':'none'"><option value="">Select school</option>${o(S.schools)}<option value="__o">Other (not on the list)</option></select><input id="sco" placeholder="Type the school or event name" style="display:none;margin-top:6px"><label>Classes taught</label>${chips("cl", S.classes)}<input id="clo" placeholder="Other class not listed (separate several with commas)" style="margin-top:6px"><label>Equipment / tasks used</label>${chips("tk", S.tasks)}<input id="tko" placeholder="Other equipment or task not listed (separate several with commas)" style="margin-top:6px"><label>Learners (number)</label><input id="ln2" type="number" min="0"><label>Start time</label><input id="st" type="datetime-local" value="${lt()}"><label>Finish time (leave empty to clock in now)</label><input id="en" type="datetime-local"><label>Topic / notes / challenges</label><textarea id="nt" rows="2"></textarea>${lcForm({})}<button onclick="addLog()">Save / Clock in</button><p class="mu wa" id="em"></p></div>`;
+        const L = mine(S.logs)
+            .slice()
+            .sort((a, b) => b.in.localeCompare(a.in)),
+          mo = lt().slice(0, 7);
+        const tot = L.filter((l) => l.in.slice(0, 7) == mo).reduce((s, l) => s + hrs(l), 0);
+        h += `<div class="card"><h3>Log</h3><p class="mu">Hours this month: <b>${tot.toFixed(1)}</b></p>${
+          L.slice(0, 40)
+            .map(
+              (l) =>
+                `<div class="row"><b>${e(l.school)}</b> · ${e(l.cls.join(", "))}${me.admin ? " · " + e(l.who) : ""}<br>${fd(l.in)} → ${l.out ? fd(l.out) : "<i>open</i>"} (${hrs(l).toFixed(2)} h)${l.man ? " ✎" : ""} <span class="mu">· ${l.role == "asst" ? "Assistant" : "Lead"} ${l.sy ? "· uploaded" : "· waiting"}</span><br><span class="mu">${e(l.tk.join(", "))}${l.n ? " · " + l.n + " learners" : ""}${l.nt ? " · " + e(l.nt) : ""}</span></div>`,
+            )
+            .join("") || '<p class="mu">No entries yet.</p>'
+        }</div>`;
+        $("#vw").innerHTML = h;
+      }
+      /* learning check: class totals only (no learner names), for the learning-data plan */
+      const lcForm = (x) => `<details class="card" style="margin:10px 0"><summary><b>Learning check</b> <span class="mu">(optional, class totals only)</span></summary><div class="two"><div><label>Topic code / skill</label><input id="lc_t" value="${e(x.t || "")}" placeholder="e.g. mBot-loops"></div><div><label>Learners who finished the task</label><input id="lc_f" type="number" min="0" value="${x.f ?? ""}"></div><div><label>Average quiz score (%)</label><input id="lc_s" type="number" min="0" max="100" value="${x.s ?? ""}"></div><div><label>Learners who need extra help</label><input id="lc_h" type="number" min="0" value="${x.h ?? ""}"></div></div></details>`;
+      const lcRead = () => {
+        const n = (id) => { const t = ($("#" + id) || {}).value; return t === "" || t == null ? null : Math.max(0, +t); };
+        const r = { t: (($("#lc_t") || {}).value || "").trim(), f: n("lc_f"), s: n("lc_s"), h: n("lc_h") };
+        if (r.s != null) r.s = Math.min(100, r.s);
+        return r.t || r.f != null || r.s != null || r.h != null ? r : null;
+      };
+      const sp = (t) =>
+        t
+          .split(",")
+          .map((x) => x.trim())
+          .filter(Boolean);
+      function addLog() {
+        const s = v("sc") == "__o" ? v("sco") : v("sc"),
+          cl = chk("cl").concat(sp(v("clo"))),
+          tk = chk("tk").concat(sp(v("tko"))),
+          st = v("st"),
+          en = v("en");
+        if (!s || !cl.length || !st) return ($("#em").textContent = "Choose a school, at least one class and a start time.");
+        if (en && en <= st) return ($("#em").textContent = "Finish must be after start.");
+        S.logs.push(
+          touch({
+            id: uid(),
+            who: me.n,
+            role: v("rl"),
+            school: s,
+            cls: cl,
+            tk: tk,
+            n: v("ln2"),
+            nt: v("nt"),
+            in: st,
+            out: en || "",
+            lc: lcRead(),
+            man: !!en || st.slice(0, 13) != lt().slice(0, 13),
+          }),
+        );
+        save();
+        draw();
+        setTimeout(auto, 300);
+      }
+      function clockOut() {
+        const l = S.logs.find((x) => x.who == me.n && !x.out),
+          f = v("fn");
+        if (f <= l.in) return alert("Finish must be after start.");
+        l.out = f;
+        const lc = lcRead();
+        if (lc) l.lc = lc;
+        if (f.slice(0, 13) != lt().slice(0, 13)) l.man = true;
+        touch(l);
+        save();
+        draw();
+        setTimeout(auto, 300);
+      }
+
+      /* ---- coach schedule (dated) ---- */
+      function sch() {
+        const up = mine(live("sched"))
+          .filter((x) => x.date >= td())
+          .sort((a, b) => (a.date + a.s).localeCompare(b.date + b.s));
+        $("#vw").innerHTML =
+          `<div class="card"><h3>${me.admin ? "Add to a coach's schedule" : "Add to my schedule"}</h3>${me.admin ? `<label>Coach</label><select id="sw">${o(names())}</select>` : ""}<label>Date</label><input id="sd" type="date" value="${td()}"><div class="two"><div><label>Start</label><input id="ss" type="time" value="08:00"></div><div><label>End</label><input id="se" type="time" value="10:00"></div></div><label>School or event</label><select id="sk" onchange="$('#sko').style.display=this.value=='__o'?'block':'none'">${o(S.schools)}<option value="__o">Other (not on the list)</option></select><input id="sko" placeholder="Type the school or event name" style="display:none;margin-top:6px"><label>Note</label><input id="sn2" placeholder="Classes, kit to carry, meeting..."><button onclick="addSch()">Add to schedule</button></div>
+<div class="card"><h3>${me.admin ? "All coaches" : "My"} upcoming days</h3>${up.map((x) => `<div class="row"><b>${x.date}</b> ${x.s}–${x.e} · ${e(x.school)}${me.admin ? " · " + e(x.who) : ""}<br><span class="mu">${e(x.nt)} ${x.sy ? "· uploaded" : "· waiting"}</span> <button class="g" onclick="del('sched',${x.id})">Remove</button></div>`).join("") || '<p class="mu">Nothing scheduled.</p>'}</div>`;
+      }
+      function addSch() {
+        if (!v("sd") || v("se") <= v("ss")) return alert("Choose a date and an end time after the start.");
+        S.sched.push(
+          touch({
+            id: uid(),
+            who: me.admin ? v("sw") : me.n,
+            date: v("sd"),
+            s: v("ss"),
+            e: v("se"),
+            school: v("sk") == "__o" ? v("sko") || "Other" : v("sk"),
+            nt: v("sn2"),
+            by: me.n,
+          }),
+        );
+        save();
+        draw();
+      }
+      function del(c, id) {
+        const r = S[c].find((x) => x.id == id);
+        r.del = 1;
+        touch(r);
+        save();
+        draw();
+      }
+
+      /* ---- robotics timetable (weekly, repeats) ---- */
+      function ttb() {
+        const f = ($("#tf") || {}).value || "all";
+        let h = "";
+        if (me.admin)
+          h += `<div class="card"><h3>Add timetable slot</h3><div class="two"><div><label>Day</label><select id="td">${dopts(di())}</select></div><div><label>Coach</label><select id="tw">${o(names())}</select></div><div><label>Start</label><input id="ts" type="time" value="08:00"></div><div><label>End</label><input id="te" type="time" value="09:00"></div></div><label>School</label><select id="tsc">${o(S.schools)}</select><label>Class</label><select id="tcl">${o(S.classes)}</select><label>Robotics activity</label><select id="tta">${o(S.tasks)}</select><button onclick="addTT()">Add slot</button></div>`;
+        h += `<div class="card"><h3>Robotics timetable (every week)</h3><select id="tf" onchange="ttb()" style="width:auto"><option value="all">Everyone</option><option value="me"${f == "me" ? " selected" : ""}>Only mine</option></select>`;
+        DAYS.forEach((d, i) => {
+          const R = live("tt")
+            .filter((x) => x.day == i && (f != "me" || x.who == me.n))
+            .sort((a, b) => a.s.localeCompare(b.s));
+          if (R.length)
+            h +=
+              `<h3 style="margin-top:12px">${d}${i == di() ? " · today" : ""}</h3>` +
+              R.map(
+                (x) =>
+                  `<div class="row"><b>${x.s}–${x.e}</b> ${e(x.school)} · ${e(x.cls)}<br><span class="mu">${e(x.task)} · </span>${x.who == me.n ? "<b>" + e(x.who) + "</b>" : '<span class="mu">' + e(x.who) + "</span>"}${me.admin ? ` <button class="g" onclick="del('tt',${x.id})">Remove</button>` : ""}</div>`,
+              ).join("");
+        });
+        if (!live("tt").length)
+          h += '<p class="mu">No slots yet.' + (me.admin ? "" : ' Press "Get latest" in Online mode to receive the timetable.') + "</p>";
+        $("#vw").innerHTML = h + "</div>";
+      }
+      function addTT() {
+        if (v("te") <= v("ts")) return alert("End must be after start.");
+        S.tt.push(
+          touch({ id: uid(), day: +v("td"), s: v("ts"), e: v("te"), who: v("tw"), school: v("tsc"), cls: v("tcl"), task: v("tta") }),
+        );
+        save();
+        draw();
+      }
+
+      /* ---- payments ---- */
+      function pay() {
+        let h = "";
+        if (me.admin)
+          h += `<div class="card"><h3>Record payment</h3><label>Person</label><select id="pw">${o(names())}</select><label>Type</label><select id="pt"><option>Transport</option><option>Remuneration</option></select><label>Amount</label><input id="pa" type="number" min="0" step="0.01"><label>Currency</label><select id="pc"><option>USD</option><option>ZWG</option></select><label>Date</label><input id="pd" type="date" value="${lt().slice(0, 10)}"><label>Method / reference</label><input id="pm" placeholder="Cash, EcoCash ref..."><button onclick="addPay()">Save payment</button></div>`;
+        const mo = lt().slice(0, 7),
+          H = {};
+        S.logs
+          .filter((l) => l.in.slice(0, 7) == mo && l.out && (me.admin || l.who == me.n))
+          .forEach((l) => {
+            const x = (H[l.who] = H[l.who] || { l: 0, a: 0 });
+            x[l.role == "asst" ? "a" : "l"] += hrs(l);
+          });
+        const R = S.rates;
+        if (me.admin)
+          h += `<div class="card"><h3>Pay rates (per hour)</h3><p class="mu">Kept on this device only.</p><div class="two"><div><label>Lead instructor</label><input id="rl1" type="number" min="0" step="0.01" value="${R.lead}"></div><div><label>Assistant</label><input id="ra1" type="number" min="0" step="0.01" value="${R.asst}"></div></div><label>Currency</label><select id="rc1">${o(["USD", "ZWG"], R.cur)}</select><button onclick="S.rates={lead:+v('rl1')||0,asst:+v('ra1')||0,cur:v('rc1')};save();draw()">Save rates</button></div>`;
+        h += `<div class="card"><h3>Hours this month by role${me.admin ? " and estimated pay" : ""}</h3><div class="sc"><table><tr><th>Person</th><th>Lead h</th><th>Assistant h</th>${me.admin ? "<th>Estimate</th>" : ""}</tr>${
+          Object.keys(H)
+            .map(
+              (w) =>
+                `<tr><td>${e(w)}</td><td>${H[w].l.toFixed(1)}</td><td>${H[w].a.toFixed(1)}</td>${me.admin ? `<td>${(H[w].l * R.lead + H[w].a * R.asst).toFixed(2)} ${R.cur}</td>` : ""}</tr>`,
+            )
+            .join("") || '<tr><td colspan="4" class="mu">No finished sessions yet</td></tr>'
+        }</table></div></div>`;
+        const P = mine(S.pays),
+          sum = {};
+        P.forEach((p) => {
+          const k = p.who + "|" + p.type + "|" + p.cur;
+          sum[k] = (sum[k] || 0) + p.amt;
+        });
+        h += `<div class="card"><h3>Totals</h3><div class="sc"><table><tr><th>Person</th><th>Type</th><th>Total</th></tr>${
+          Object.keys(sum)
+            .map((k) => {
+              const a = k.split("|");
+              return `<tr><td>${e(a[0])}</td><td>${a[1]}</td><td>${sum[k].toFixed(2)} ${a[2]}</td></tr>`;
+            })
+            .join("") || '<tr><td colspan="3" class="mu">None yet</td></tr>'
+        }</table></div></div>
+<div class="card"><h3>History</h3>${
+          P.slice()
+            .reverse()
+            .map(
+              (p) =>
+                `<div class="row">${p.date} · <b>${e(p.who)}</b> · ${p.type}: ${p.amt.toFixed(2)} ${p.cur}<br><span class="mu">${e(p.ref)} · by ${e(p.by)}</span></div>`,
+            )
+            .join("") || '<p class="mu">No payments.</p>'
+        }</div>`;
+        $("#vw").innerHTML = h;
+      }
+      function addPay() {
+        const a = parseFloat(v("pa"));
+        if (!(a > 0)) return alert("Enter an amount.");
+        S.pays.push(touch({ id: uid(), who: v("pw"), type: v("pt"), amt: a, cur: v("pc"), date: v("pd"), ref: v("pm"), by: me.n }));
+        save();
+        draw();
+      }
+
+      /* ---- equipment ---- */
+      function eq() {
+        let h = "";
+        if (me.admin)
+          h += `<div class="card"><h3>Add equipment</h3><label>Item name</label><input id="en1"><label>Serial / tag</label><input id="et"><button onclick="addEq()">Add to store</button></div>`;
+        const my = live("eq").filter((x) => x.holder == me.n);
+        const row = (x) => {
+          const can = me.admin || x.holder == me.n;
+          return `<div class="row"><b>${e(x.name)}</b> ${e(x.tag)}<br><span class="mu">Held by: ${e(x.holder || "Store")}${x.hist.length ? " · last move " + fd(x.hist[x.hist.length - 1].t) : ""}</span>${can ? `<br><select id="g${x.id}" style="width:auto"><option value="">Store</option>${o(names().filter((n) => n != x.holder))}</select><button class="g" onclick="give(${x.id})">${x.holder ? "Transfer" : "Issue"}</button>${me.admin ? `<button class="g" onclick="rmEq(${x.id})">Remove</button>` : ""}` : ""}</div>`;
+        };
+        h += `<div class="card"><h3>In my possession (${my.length})</h3>${my.map(row).join("") || '<p class="mu">Nothing held.</p>'}</div><div class="card"><h3>All equipment</h3>${live("eq").map(row).join("") || '<p class="mu">No items yet.</p>'}</div>`;
+        $("#vw").innerHTML = h;
+      }
+      function addEq() {
+        const n = v("en1");
+        if (!n) return;
+        S.eq.push(touch({ id: uid(), name: n, tag: v("et"), holder: "", hist: [] }));
+        save();
+        draw();
+      }
+      function give(id) {
+        const x = S.eq.find((q) => q.id == id),
+          to = $("#g" + id).value;
+        if (to == x.holder) return;
+        x.hist.push({ t: lt(), from: x.holder || "Store", to: to || "Store", by: me.n });
+        x.holder = to;
+        touch(x);
+        save();
+        draw();
+      }
+
+      /* ---- admin & reports ---- */
+      function adm() {
+        let h = me.admin
+          ? ""
+          : '<div class="card"><p class="mu">Only an admin can add or remove coaches, schools, classes and equipment.</p></div>';
+        if (me.admin) {
+          const A = (k, l, a) =>
+            `<h3 style="margin-top:14px">${l}</h3><div class="chips">${a.map((x) => `<span class="chip">${e(x.n || x)}<button class="g" style="margin:0;padding:0 6px" aria-label="Remove ${e(x.n || x)}" onclick="rmL('${k}',${q(x.n || x)})">✕</button></span>`).join("") || '<span class="mu">None</span>'}</div><div class="top" style="margin-top:6px"><input id="a_${k}" placeholder="Type a new name" style="flex:1"><button style="margin:0" onclick="addL('${k}')">Add</button></div>`;
+          h += `<div class="card"><h3>Add or remove</h3><p class="mu">Removing keeps old records in the log. Press Submit in Online mode to share changes with coaches.</p>${A("people", "Coaches", S.people)}${A("schools", "Schools", S.schools)}${A("tasks", "Equipment / tasks", S.tasks)}${A("classes", "Classes", S.classes)}<p class="mu" style="margin-top:12px">Equipment items are added and removed in the Equipment tab.</p></div>
+<div class="card"><h3>Coach accounts</h3>${S.people.map((p) => `<div class="row"><b>${e(p.n)}</b> <span class="mu">${p.admin ? "Admin" : "Coach"}${hasPin(p) ? (p.tmp ? " · starting PIN given" : "") : " · no PIN on this phone"}</span><br><button class="g" onclick="tgAdm(${q(p.n)})">${p.admin ? "Remove admin" : "Make admin"}</button>${p == me ? `<button class="g" onclick="changePin()">Change my PIN</button>` : `<button class="g" onclick="rsPin(${q(p.n)})">Give starting PIN</button>`}</div>`).join("")}<p class="mu">A starting PIN works once on this phone. The coach then chooses their own PIN. PINs are kept scrambled (hashed), never as plain text, and are left out of backups.</p></div>`;
+          const U = [];
+          S.logs.forEach((l) => {
+            if (!S.schools.includes(l.school)) U.push(["schools", l.school]);
+            l.cls.forEach((c) => {
+              if (!S.classes.includes(c)) U.push(["classes", c]);
+            });
+            l.tk.forEach((t) => {
+              if (!S.tasks.includes(t)) U.push(["tasks", t]);
+            });
+          });
+          const UU = U.filter((a, i) => U.findIndex((b) => b[0] == a[0] && b[1] == a[1]) == i);
+          if (UU.length)
+            h += `<div class="card"><h3>Typed by coaches, not on the lists</h3><p class="mu">Add the ones coaches will use again.</p><div class="chips">${UU.map((a) => `<span class="chip">${e(a[1])} <span class="mu">${a[0]}</span><button class="g" style="margin:0;padding:0 6px" onclick="addX('${a[0]}',${q(a[1])})">Add</button></span>`).join("")}</div></div>`;
+          const mo = lt().slice(0, 7),
+            M = S.logs.filter((l) => l.in.slice(0, 7) == mo),
+            by = (k) => {
+              const r = {};
+              M.forEach((l) => (r[l[k]] = (r[l[k]] || 0) + hrs(l)));
+              return (
+                Object.keys(r)
+                  .map((a) => `<tr><td>${e(a)}</td><td>${r[a].toFixed(1)} h</td></tr>`)
+                  .join("") || '<tr><td class="mu">None</td></tr>'
+              );
+            };
+          h += `<div class="card"><h3>This month</h3><div class="sc"><table><tr><th colspan="2">Hours per person</th></tr>${by("who")}<tr><th colspan="2">Hours per school</th></tr>${by("school")}</table></div></div>`;
+        }
+        h += `<div class="card"><h3>Backup &amp; restore</h3><p class="mu">Copy the text below and keep it safe. To restore, paste a backup and press Restore.</p><textarea id="bx" rows="5"></textarea><button class="g" onclick="$('#bx').value=backup()">Show backup</button><button class="g" onclick="csv()">Logs as CSV</button><button class="g" onclick="rest()">Restore</button>${localStorage.getItem(K + "_before_restore") ? '<button class="g" onclick="undoRestore()">Undo last restore</button>' : ""}<p class="mu">Backups leave out PINs and the server key, so they are safe to keep in WhatsApp or email.</p></div>`;
+        $("#vw").innerHTML = h;
+      }
+      function addX(k, x) {
+        if (!S[k].includes(x)) S[k].push(x);
+        S.lsy = 1;
+        save();
+        draw();
+      }
+      const q = (n) => JSON.stringify(n).replace(/"/g, "&quot;");
+      function addL(k) {
+        const x = v("a_" + k);
+        if (!x) return;
+        if (k == "people") {
+          if (!names().includes(x)) S.people.push({ n: x, admin: false });
+        } else if (!S[k].includes(x)) S[k].push(x);
+        S.lsy = 1;
+        save();
+        draw();
+      }
+      function rmL(k, x) {
+        if (k == "people" && x == me.n) return alert("You cannot remove the account you are using.");
+        if (k == "people" && S.people.find((p) => p.n == x).admin && S.people.filter((p) => p.admin).length < 2)
+          return alert("Keep at least one admin.");
+        if (!confirm("Remove " + x + "? Old records stay in the log.")) return;
+        if (k == "people")
+          S.eq
+            .filter((i) => i.holder == x)
+            .forEach((i) => {
+              i.hist.push({ t: lt(), from: x, to: "Store", by: me.n });
+              i.holder = "";
+              touch(i);
+            });
+        S[k] = S[k].filter((y) => (y.n || y) != x);
+        S.lsy = 1;
+        save();
+        draw();
+      }
+      function tgAdm(n) {
+        const p = S.people.find((x) => x.n == n);
+        if (p == me) return alert("Ask another admin to change your own role.");
+        if (p.admin && S.people.filter((x) => x.admin).length < 2) return alert("Keep at least one admin.");
+        p.admin = !p.admin;
+        S.lsy = 1;
+        save();
+        draw();
+      }
+      function rsPin(n) {
+        const t = String(Math.floor(1000 + Math.random() * 9000));
+        if (!confirm("Give " + n + " a new starting PIN on this phone? Their old PIN on this phone stops working.")) return;
+        const p = S.people.find((x) => x.n == n);
+        setPin(p, t);
+        p.tmp = 1;
+        save();
+        alert("Starting PIN for " + n + ": " + t + "\nTell them in person. They will choose their own PIN when they log in.");
+        draw();
+      }
+      function rmEq(id) {
+        const x = S.eq.find((i) => i.id == id);
+        if (!confirm("Remove " + x.name + " from the equipment list?")) return;
+        x.del = 1;
+        touch(x);
+        save();
+        draw();
+      }
+      function csv() {
+        const q = (s) => '"' + String(s).replace(/"/g, '""') + '"';
+        $("#bx").value = ["Person,Role,School,Classes,Tasks,Learners,Start,Finish,Hours,Notes,Topic code,Finished task,Average score %,Need help"]
+          .concat(
+            mine(S.logs).map((l) =>
+              [
+                l.who,
+                l.role == "asst" ? "Assistant" : "Lead",
+                l.school,
+                l.cls.join("; "),
+                l.tk.join("; "),
+                l.n,
+                l.in,
+                l.out,
+                hrs(l).toFixed(2),
+                l.nt,
+                (l.lc && l.lc.t) || "",
+                l.lc && l.lc.f != null ? l.lc.f : "",
+                l.lc && l.lc.s != null ? l.lc.s : "",
+                l.lc && l.lc.h != null ? l.lc.h : "",
+              ]
+                .map(q)
+                .join(","),
+            ),
+          )
+          .join("\n");
+      }
+      function backup() {
+        const c = JSON.parse(JSON.stringify(S));
+        c.people = c.people.map((p) => ({ n: p.n, admin: !!p.admin }));
+        c.cfg = { url: S.cfg.url, key: "" };
+        delete c.owner;
+        c.backupAt = lt();
+        return JSON.stringify(c);
+      }
+      function rest() {
+        let d;
+        try {
+          d = JSON.parse($("#bx").value);
+          if (!d.people || !d.logs) throw 0;
+        } catch (x) {
+          return alert("Not a valid backup.");
+        }
+        if (!me.admin) return alert("Admin only.");
+        const cnt = (o) => COLL.map((c) => (o[c] || []).filter((r) => !r.del).length);
+        const a = cnt(d), b = cnt(S);
+        if (!confirm(`Replace everything on this phone with this backup${d.backupAt ? " from " + fd(d.backupAt) : ""}?\n\nBackup: ${a[0]} sessions, ${a[1]} payments, ${a[2]} equipment items.\nThis phone now: ${b[0]} sessions, ${b[1]} payments, ${b[2]} equipment items.\n\nA copy of what is on this phone now is kept, so you can undo.`)) return;
+        try { localStorage.setItem(K + "_before_restore", JSON.stringify(S)); } catch (x) {}
+        d.people = d.people.map((p) => { const cur = S.people.find((x) => x.n == p.n) || {}; const n = { n: p.n, admin: !!p.admin }; if (cur.ph) { n.salt = cur.salt; n.ph = cur.ph; if (cur.tmp) n.tmp = 1; } else if (p.ph && p.salt) { n.salt = p.salt; n.ph = p.ph; } return n; });
+        d.cfg = { url: (d.cfg && d.cfg.url) || S.cfg.url, key: S.cfg.key };
+        d.dev = S.dev; d.owner = S.owner;
+        S = d;
+        save();
+        alert("Restored.");
+        location.reload();
+      }
+      function undoRestore() {
+        const t = localStorage.getItem(K + "_before_restore");
+        if (!t) return alert("There is no restore to undo.");
+        if (!confirm("Go back to how this phone was before the last restore?")) return;
+        localStorage.setItem(K, t);
+        localStorage.removeItem(K + "_before_restore");
+        location.reload();
+      }
+
+      /* ---- sync: server (Submit / Get latest) and file exchange (no server) ---- */
+      function pkg() {
+        const rec = {},
+          ref = [];
+        COLL.forEach((c) => {
+          rec[c] = S[c].filter((r) => !r.sy);
+          rec[c].forEach((r) => ref.push([r, r.upd]));
+        });
+        const p = { key: S.cfg.key, user: me.n, at: lt(), rec };
+        if (me.admin) {
+          p.lists = { people: names(), schools: S.schools, tasks: S.tasks, classes: S.classes, adm: S.people.filter((x) => x.admin && x.ph).map((x) => ({ n: x.n, salt: x.salt, ph: x.ph })) };
+          if (S.share.sy === 0) p.share = S.share;
+        }
+        return { p, ref, su: S.share.upd };
+      }
+      function merge(st) {
+        COLL.forEach((c) =>
+          (st[c] || []).forEach((r) => {
+            const l = S[c].find((x) => x.id == r.id);
+            if (!l) S[c].push({ ...r, sy: 1 });
+            else if (r.upd > l.upd && l.sy) Object.assign(l, r, { sy: 1 });
+          }),
+        );
+        const L = st.lists;
+        if (L && !me.admin) {
+          ["schools", "tasks", "classes"].forEach((k) => {
+            if (L[k] && L[k].length) S[k] = L[k];
+          });
+          if (L.people && L.people.length) S.people = L.people.map((n) => S.people.find((p) => p.n == n) || { n, admin: false });
+          if (Array.isArray(L.adm)) {
+            S.people.forEach((p) => { if (p.admin && !L.adm.find((a) => a.n == p.n)) { p.admin = false; } });
+            L.adm.forEach((a) => { const p = S.people.find((x) => x.n == a.n); if (p && a.ph && a.salt) { p.admin = true; p.salt = a.salt; p.ph = a.ph; delete p.tmp; } });
+          }
+        }
+        if (st.share && !me.admin && st.share.upd >= S.share.upd) S.share = { ...st.share, sy: 1 };
+      }
+      async function submit() {
+        if (!navigator.onLine) {
+          msg = "No internet connection yet. Stay offline and try again later.";
+          return draw();
+        }
+        if (!S.cfg.url) {
+          msg = "Server address missing. Open the Sync tab.";
+          return draw();
+        }
+        const k = pkg();
+        msg = "Uploading...";
+        draw();
+        try {
+          const r = await fetch(S.cfg.url, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(k.p) }),
+            j = await r.json();
+          if (!j.ok) throw j.err || 0;
+          if (j.me && j.me.name != me.n) { msg = "This key belongs to " + j.me.name + ", not " + me.n + ". Check the Sync tab."; return draw(); }
+          k.ref.forEach(([x, u]) => {
+            if (x.upd == u) x.sy = 1;
+          });
+          if (k.p.share && S.share.upd == k.su) S.share.sy = 1;
+          if (me.admin) S.lsy = 0;
+          S.last = lt();
+          if (j.state) merge(j.state);
+          msg = "Uploaded " + k.ref.length + " entries" + (j.stats && j.stats.rejected ? " (" + j.stats.rejected + " not accepted: not yours)" : "") + ".";
+          save();
+        } catch (x) {
+          msg = x == "key" ? "The access key was not accepted. Check the Sync tab." : "Upload failed. Your data is still saved on this device.";
+        }
+        draw();
+      }
+      async function pull() {
+        if (!navigator.onLine) {
+          msg = "No internet connection yet.";
+          return draw();
+        }
+        if (!S.cfg.url) {
+          msg = "Server address missing. Open the Sync tab.";
+          return draw();
+        }
+        msg = "Checking...";
+        draw();
+        try {
+          const r = await fetch(S.cfg.url, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "pull", key: S.cfg.key, user: me.n }) }),
+            j = await r.json();
+          if (!j.ok) throw j.err || 0;
+          if (j.me && j.me.name != me.n) { msg = "This key belongs to " + j.me.name + ", not " + me.n + ". Check the Sync tab."; return draw(); }
+          merge(j.state);
+          S.last = lt();
+          msg = "Updated.";
+          save();
+        } catch (x) {
+          msg = x == "key" ? "The access key was not accepted. Check the Sync tab." : "Update failed. Check the Sync tab settings.";
+        }
+        draw();
+      }
+      function syn() {
+        $("#vw").innerHTML =
+          `<div class="card"><h3>Server connection</h3><p class="mu">Set once per phone. The admin emails you the web app address and your personal access key. The key is only for you: never share it.</p><label>Web app address</label><input id="cu" value="${e(S.cfg.url)}" placeholder="https://..."><label>My personal access key</label><input id="ck" type="password" value="${e(S.cfg.key)}">${me.admin ? `<label>Link to the Google Sheet (admin only, optional)</label><input id="cs" value="${e(S.cfg.sheet || "")}" placeholder="https://docs.google.com/spreadsheets/...">` : ""}<button onclick="S.cfg={url:v('cu'),key:v('ck'),sheet:($('#cs')||{value:S.cfg.sheet||''}).value.trim()};save();alert('Saved.')">Save</button><button class="g" onclick="testConn()">Test connection</button></div>
+<div class="card"><h3>No server? Send a file instead</h3><p class="mu">Export your waiting entries, send the text to the admin (WhatsApp or email), then press "I have sent it". The admin pastes it below and presses Import.</p><textarea id="fx" rows="5"></textarea><button class="g" onclick="exportNow()">Export waiting entries</button><button class="g" onclick="markSent()">I have sent it</button>${me.admin ? '<button class="g" onclick="imp()">Import</button>' : ""}</div>
+${me.admin ? `<div class="card"><h3>Admin code for coach phones</h3><p class="mu">Coach phones need this once so the admin can log in there. It holds the scrambled admin PIN, not the PIN itself. Send it only to your coaches.</p><textarea id="ac" rows="3" readonly></textarea><button class="g" onclick="$('#ac').value=JSON.stringify({adm:S.people.filter((x)=>x.admin&&x.ph).map((x)=>({n:x.n,salt:x.salt,ph:x.ph}))})">Show admin code</button></div>` : `<div class="card"><h3>Add the admin to this phone</h3><p class="mu">Paste the admin code you received, then press Add. ("Get latest" in Online mode does this for you.)</p><textarea id="ac" rows="3"></textarea><button class="g" onclick="addAdm()">Add</button></div>`}
+<div class="card"><h3>How it works</h3><p class="mu">Your entries are saved on this phone first, so you can work with no internet. In Online mode they upload to the Google Sheet automatically about once a minute, or when you press Submit. You only ever see your own sessions, schedule and payments. The admin sees everyone.</p></div>`;
+      }
+      let lastExp = null;
+      function exportNow() {
+        const k = pkg();
+        const p = JSON.parse(JSON.stringify(k.p));
+        delete p.key;
+        $("#fx").value = JSON.stringify(p);
+        lastExp = k;
+        $("#fx").select && $("#fx").select();
+      }
+      function markSent() {
+        if (!lastExp) return alert("Press Export waiting entries first, then send that text.");
+        if (!confirm("Did the admin receive the " + lastExp.ref.length + " entries you exported? Only press OK once the message has gone.")) return;
+        let n = 0;
+        lastExp.ref.forEach(([x, u]) => { if (x.upd == u) { x.sy = 1; n++; } });
+        if (me.admin && lastExp.p.share && S.share.upd == lastExp.su) S.share.sy = 1;
+        if (lastExp.p.lists) S.lsy = 0;
+        lastExp = null;
+        save();
+        alert(n + " entries marked as sent. Anything you changed after exporting is still waiting.");
+        draw();
+      }
+      function addAdm() {
+        try {
+          const d = JSON.parse($("#ac").value);
+          if (!Array.isArray(d.adm) || !d.adm.length) throw 0;
+          d.adm.forEach((a) => { let p = S.people.find((x) => x.n == a.n); if (!p) { p = { n: a.n }; S.people.push(p); } p.admin = true; p.salt = a.salt; p.ph = a.ph; delete p.tmp; });
+          save();
+          alert("Admin added. The admin can now log in on this phone.");
+          draw();
+        } catch (x) {
+          alert("That is not a valid admin code.");
+        }
+      }
+      function imp() {
+        try {
+          const d = JSON.parse($("#fx").value);
+          if (!d.rec) throw 0;
+          merge({ ...d.rec, lists: d.lists });
+          save();
+          alert("Imported.");
+          draw();
+        } catch (x) {
+          alert("Not a valid export.");
+        }
+      }
+      async function testConn() {
+        if (!S.cfg.url || !S.cfg.key) return alert("Type the web app address and your key first, then Save.");
+        try {
+          const j = await (await fetch(S.cfg.url, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "pull", key: v("ck") }) })).json();
+          if (!j.ok) return alert("The server answered, but the key was not accepted.");
+          alert("Connected as " + j.me.name + " (" + (j.me.admin ? "admin" : "coach") + ")." + (j.me.name != me.n ? "\nWarning: you are logged in as " + me.n + "." : ""));
+        } catch (x) { alert("Could not reach the server. Check the address and your internet."); }
+      }
+      /* auto-sync: in Online mode, upload waiting entries and fetch updates about once a minute */
+      let busy = false;
+      async function auto(t) {
+        if (t === "tick" && /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName)) return;
+        if (!me || busy || S.mode != "online" || !navigator.onLine || !S.cfg.url || !S.cfg.key) return;
+        busy = true;
+        try { if (pending()) await submit(); else await pull(); } finally { busy = false; }
+      }
+      setInterval(() => auto("tick"), 60000);
+      addEventListener("online", () => me && draw());
+      addEventListener("offline", () => me && draw());
+      login();
+    </script>
+  </body>
+</html>
